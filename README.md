@@ -50,16 +50,28 @@ heater never answers. When the remote sleeps, turn or push the knob to wake it. 
 * Don't use the device on USB power near a shower or bath.
 * Keep the original remote as a backup.
 
+## The remote ID is made up
+
+Every remote has a 24-bit ID, which it sends with each command. An original remote has its own from the factory.
+**This remote's ID is simply made up:** `tools/new_config.py` picks a random one for you. It is not issued by
+Stiebel Eltron and not copied from another remote. That works because the heater accepts any remote that was
+[registered](docs/setup.md#3-register-the-remote-with-the-heater) with it. We have tried this with one made-up ID,
+so we can't promise that every value works.
+
+The ID `12 34 56` in the documentation and tests is only an example and belongs to no real remote we know of.
+
 ## Your remote ID is private
 
+Made up or not, once the heater knows the ID, it works like a key.
+
 The protocol has no encryption and no rolling code. **Anyone who knows the ID of a registered remote and is in
-radio range can change your water temperature.** Treat the ID like a key:
+radio range can change your water temperature.** So keep it secret:
 
 * It is stored only in `firmware/include/local_config.h`, which git ignores.
 * **Radio recordings, compiled firmware and `rtl_433` output contain it too.** Don't post them in issues.
 * `make hooks` adds a check before every commit and push that searches for your ID in all common spellings.
 
-This is also why this repository contains no original recordings. The IDs in the tests are made up.
+This is also why this repository contains no original recordings.
 
 ## Tested with
 
