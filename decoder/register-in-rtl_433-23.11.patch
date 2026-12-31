@@ -1,0 +1,24 @@
+diff --git a/include/rtl_433_devices.h b/include/rtl_433_devices.h
+index 0fd1255..d5340e3 100644
+--- a/include/rtl_433_devices.h
++++ b/include/rtl_433_devices.h
+@@ -258,6 +258,7 @@
+     DECL(tpms_nissan) \
+     DECL(bresser_lightning) \
+     DECL(schou_72543_rain) \
++    DECL(stiebel_eltron_ffb) \
+ 
+     /* Add new decoders here. */
+ 
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index dde1f90..fcc7662 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -202,6 +202,7 @@ add_library(r_433 STATIC
+     devices/rubicson_pool_48942.c
+     devices/s3318p.c
+     devices/schou_72543_rain.c
++    devices/stiebel_eltron_ffb.c
+     devices/schraeder.c
+     devices/scmplus.c
+     devices/secplus_v1.c

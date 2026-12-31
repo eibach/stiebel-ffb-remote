@@ -1,0 +1,25 @@
+# ---- Private: contains the remote ID ----
+local_config.h
+!tests/stubs/local_config.h
+.private-ids
+# radio recordings and compiled firmware contain the ID too
+captures/
+*.cu8
+*.cs8
+*.cs16
+*.cf32
+*.ook
+*.sub
+*.sr
+*.wav
+*.bin
+*.elf
+*.log
+
+# ---- Local agent notes ----
+CLAUDE.md
+
+# ---- Build output ----
+.pio/
+build/
+__pycache__/
